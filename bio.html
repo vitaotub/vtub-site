@@ -25,8 +25,8 @@
 <body>
   <div class="bg" aria-hidden="true"></div>
   <div class="bio__tools">
-        <button class="tool tool--lang" type="button" data-lang-toggle aria-label="Mudar idioma" title="PT / EN"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
-        <button class="tool tool--theme" type="button" data-theme-toggle aria-label="Alternar tema claro ou escuro" title="Claro / Escuro"><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <div class="langsel"><button class="tool tool--lang" type="button" data-lang-menu aria-haspopup="listbox" aria-expanded="false" aria-label="Mudar idioma" title="Idioma"><span data-l="pt">PT</span><span data-l="en">EN</span></button><ul class="langsel__list" role="listbox" aria-label="Idioma" hidden><li><button type="button" role="option" data-set-lang="pt"><b>PT</b> Português</button></li><li><button type="button" role="option" data-set-lang="en"><b>EN</b> English</button></li></ul></div>
+        <div class="themesw" role="group" aria-label="Tema"><button type="button" data-set-theme="dark" aria-label="Escuro" title="Escuro"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button><button type="button" data-set-theme="light" aria-label="Claro" title="Claro"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
       </div>
   <button class="bio__enviar" type="button" data-share-page aria-label="Compartilhar esta página"><svg class="ico" aria-hidden="true"><use href="#i-share-nodes"/></svg></button>
 
