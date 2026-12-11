@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel | VitãoTub</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .pn{max-width:1100px;margin:0 auto;padding:clamp(96px,12vw,120px) var(--gut) 80px}
+    .pn h1{font-size:clamp(2rem,5vw,3rem);margin:.6rem 0 .8rem}
+    .pn>p{color:var(--dim);max-width:44em}
+    .pn__abas{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px}
+    .pn__grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .pn form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .pn label{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:600;color:var(--dim)}
+    .pn label.full{grid-column:1/-1}
+    .pn input[type=text],.pn input[type=url],.pn input[type=number],.pn input[type=date],.pn textarea,.pn select{width:100%;padding:.75em .9em;border-radius:12px;background:var(--surface);border:1px solid var(--line2);color:var(--text);font:inherit;font-weight:400}
+    .pn textarea{min-height:92px;resize:vertical}
+    .pn input:focus,.pn textarea:focus,.pn select:focus{outline:none;border-color:var(--accent)}
+    .pn .chk{flex-direction:row;align-items:center;gap:10px;color:var(--text)}
+    .pn .chk input{width:20px;height:20px;accent-color:var(--accent)}
+    .pn small{color:var(--faint);font-weight:400}
+    .pn__out{position:relative;background:#0b0b10;border:1px solid var(--line2);border-radius:14px;padding:16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6d3f5;white-space:pre-wrap;word-break:break-word;min-height:120px}
+    .pn__acoes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .pn__passos{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:#d9ccff;font-size:.9rem}
+    .pn__passos ol{padding-left:1.2rem;margin-top:6px}
+    .pn__loja{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+    .pn [hidden]{display:none!important}
+    @media(max-width:860px){.pn__grid{grid-template-columns:1fr}.pn form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <header class="site-header is-scrolled"><div class="wrap site-header__in">
+    <a class="logo" href="index.html">Vitãotub<i>.</i></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">Voltar ao site</a>
+  </div></header>
+
+  <main class="pn">
+    <span class="kicker">Painel do site</span>
+    <h1>Atualize o site sem mexer em código<i class="ponto">.</i></h1>
+    <p>Preencha o formulário, copie o bloco gerado e cole no arquivo indicado do seu repositório do GitHub. Esta página é só uma ajudante: nada é enviado para lugar nenhum.</p>
+
+    <div class="pn__abas" role="tablist">
+      <button class="chip" type="button" data-aba="produto" aria-pressed="true">Produto</button>
+      <button class="chip" type="button" data-aba="videos" aria-pressed="false">Vídeos</button>
+    </div>
+
+    <!-- PRODUTO -->
+    <section id="aba-produto" class="pn__grid">
+      <div>
+        <form id="f-prod" autocomplete="off">
+          <label class="full">Link do produto (afiliado/patrocinado) *<input type="url" name="link" placeholder="https://..." required>
+            <small id="loja-det">A loja é descoberta pelo link.</small></label>
+          <label class="full">Nome do produto * <small>sempre vale o que você digitar; o resto (foto, preço, descrição) pode ficar vazio se a captura automática funcionar</small><input type="text" name="nome" required></label>
+          <label class="full">Descrição<textarea name="descricao" placeholder="Para quem é, por que você indica..."></textarea></label>
+          <label>Preço (R$)<input type="text" name="preco" inputmode="decimal" placeholder="199,90"></label>
+          <label>Preço antes (R$) <small>opcional — mostra o desconto</small><input type="text" name="precoOriginal" inputmode="decimal" placeholder="259,90"></label>
+          <label>Categoria<input type="text" name="categoria" list="cats" placeholder="Periféricos"><datalist id="cats"></datalist></label>
+          <label>Cupom <small>opcional</small><input type="text" name="cupom" placeholder="VITAOTUB5"></label>
+          <label class="full">Foto do produto <small>endereço da imagem (clique com o botão direito na foto da loja → "Copiar endereço da imagem") ou img/produtos/arquivo.jpg</small><input type="text" name="imagem" placeholder="https://..."></label>
+          <label class="chk full"><input type="checkbox" name="manual"> <span><b>Dados manuais</b> — não capturar foto, preço e descrição da loja; usar só o que eu digitei aqui</span></label>
+          <label class="chk full"><input type="checkbox" name="destaque"> Destacar (aparece primeiro e na página inicial)</label>
+        </form>
+      </div>
+      <div>
+        <div class="pn__out" id="o-prod">Preencha o formulário…</div>
+        <div class="pn__acoes"><button class="btn btn--primary" type="button" id="c-prod">Copiar bloco</button></div>
+        <div class="pn__passos"><b>Como colar:</b><ol>
+          <li>Abra <b>data/videos.js</b> no GitHub (lápis para editar).</li>
+          <li>Troque o bloco da lista escolhida (<b>maisVistos: [ ... ],</b> ou <b>recentes: [ ... ],</b>) pelo bloco copiado.</li>
+          <li>Salve (Commit). Em 1–2 minutos o site atualiza.</li></ol></div>
+        <h3 style="margin:26px 0 12px;font-size:1.1rem">Pré-visualização</h3>
+        <div id="prev" style="max-width:320px"></div>
+      </div>
+    </section>
+
+    <!-- VÍDEOS -->
+    <section id="aba-videos" class="pn__grid" hidden>
+      <div>
+        <form id="f-vid" autocomplete="off">
+          <label class="full">Qual lista?<select name="lista"><option value="maisVistos">Mais vistos (“Comece por aqui”)</option><option value="recentes">Mais recentes</option></select></label>
+          <label class="full">Links dos vídeos, um por linha <small>só vídeos (não lives). Na ordem em que devem aparecer. Deixe vazio para voltar ao automático.</small>
+            <textarea name="links" style="min-height:170px" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea></label>
+        </form>
+        <div class="pn__acoes"><button class="btn btn--ghost btn--sm" type="button" id="b-tit">Buscar títulos automaticamente</button></div>
+        <div id="titulos" style="display:grid;gap:8px"></div>
+      </div>
+      <div>
+        <div class="pn__out" id="o-vid"></div>
+        <div class="pn__acoes"><button class="btn btn--primary" type="button" id="c-vid">Copiar bloco</button></div>
+        <div class="pn__passos"><b>Como colar:</b><ol>
+          <li>Abra <b>data/canal.js</b> no GitHub.</li>
+          <li>Troque a linha <b>maisVistos: [],</b> (ou <b>recentes: [],</b>) pelo bloco copiado.</li>
+          <li>Para voltar ao automático, deixe <b>[]</b> (vazio).</li></ol></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="data/produtos.js"></script>
+  <script src="data/produtos-auto.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/produto-card.js"></script>
+  <script src="assets/js/painel.js"></script>
+</body>
+</html>

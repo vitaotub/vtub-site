@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Produtos e Ofertas Indicados | VitãoTub</title>
+  <meta name="description" content="Produtos, ofertas e cupons indicados pelo VitãoTub: periféricos, hardware, segurança e games, com links das melhores lojas.">
+  <meta name="theme-color" content="#050507">
+  <link rel="canonical" href="https://www.vitaotub.com/produtos.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="logo-app.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VitãoTub">
+  <meta property="og:url" content="https://www.vitaotub.com/produtos.html">
+  <meta property="og:title" content="Produtos e Ofertas Indicados | VitãoTub">
+  <meta property="og:description" content="Os produtos, ofertas e cupons que apareceram nos vídeos e lives do VitãoTub, num só lugar.">
+  <meta property="og:image" content="https://www.vitaotub.com/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/prefs.js"></script>
+</head>
+<body id="topo">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap wrap--topo site-header__in">
+      <a class="logo" href="index.html" aria-label="Vitãotub — página inicial"><img src="avatar.png" alt="" width="40" height="40">Vitãotub<i>.</i></a>
+      <nav id="menu" class="menu" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#mediakit">Mediakit</a>
+        <a href="index.html#videos">Meus Vídeos</a>
+        <a href="produtos.html" class="is-active" aria-current="page">Produtos</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="index.html#redes">Redes</a>
+        <a href="bio.html">Bio</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="#" data-inscrever target="_blank" rel="noopener" class="btn btn--yt btn--sm menu__cta">Inscreva-se</a>
+      </nav>
+      <div class="tools">
+        <button class="tool tool--lang" type="button" data-lang-toggle aria-label="Mudar idioma" title="PT / EN"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
+        <button class="tool tool--theme" type="button" data-theme-toggle aria-label="Alternar tema claro ou escuro" title="Claro / Escuro"><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      </div>
+      <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <div class="wrap">
+      <section class="p-hero" aria-labelledby="p-titulo">
+        <span class="kicker">Indicações do canal</span>
+        <h1 id="p-titulo">Produtos que eu indico<i class="ponto">.</i></h1>
+        <p>Tudo o que apareceu nos vídeos e nas lives, organizado por categoria. Escolha, compare e compre direto na loja &mdash; com cupons quando tiver.</p>
+        <div class="aviso" role="note">
+          <svg class="ico" aria-hidden="true"><use href="#i-circle-info"/></svg>
+          <div data-ih="aviso"><strong>Transparência:</strong> os links desta página são patrocinados ou de afiliado. Se você comprar por eles eu posso receber uma comissão, <strong>sem nenhum custo extra para você</strong>. Preços e disponibilidade mudam o tempo todo &mdash; confirme sempre na loja.</div>
+        </div>
+      </section>
+
+      <div class="barra-filtros">
+        <div class="filtros">
+          <label class="busca">
+            <svg class="ico" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+            <input id="p-busca" type="search" placeholder="Buscar produto..." autocomplete="off" aria-label="Buscar produto">
+          </label>
+          <select id="p-loja" class="sel" data-dyn aria-label="Filtrar por loja"></select>
+          <select id="p-ordem" class="sel" aria-label="Ordenar por">
+            <option value="destaque">Destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="desconto">Maior desconto</option>
+          </select>
+        </div>
+        <div id="p-cats" class="chips" data-dyn role="group" aria-label="Categorias"></div>
+      </div>
+
+      <p id="p-total" class="p-total" data-dyn aria-live="polite"></p>
+      <div id="p-grid" class="p-grid" data-dyn></div>
+      <div id="p-vazio" class="vazio" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+        <strong>Nenhum produto encontrado</strong>
+        Tente outra busca ou remova os filtros.
+        <div><button id="p-limpar" type="button" class="btn btn--ghost btn--sm">Limpar filtros</button></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <div class="rodape__logo">Vitãotub<i>.</i></div>
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a href="index.html">Início</a><a href="index.html#videos">Meus Vídeos</a><a href="bio.html">Links</a>
+        <a href="politica-de-privacidade.html">Privacidade</a><a href="termos-de-uso.html">Termos de uso</a>
+      </nav>
+      <p class="rodape__copy">&copy; <span data-ano>2026</span> Victor Lopes | VitãoTub</p>
+    </div>
+  </footer>
+
+  <a href="#topo" class="topo-btn" aria-label="Voltar ao topo"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="data/produtos.js"></script>
+  <script src="data/produtos-auto.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/produto-card.js"></script>
+  <script src="assets/js/produtos.js"></script>
+</body>
+</html>
