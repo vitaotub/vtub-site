@@ -69,9 +69,9 @@ h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.035em;text-wrap:balan
 .tool{height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:.78rem;letter-spacing:.04em;transition:border-color .2s,background .2s,transform .2s}
 .tool:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tool .ico{font-size:1.05rem}
-.tool--lang span{opacity:.45;transition:opacity .2s,color .2s}
-.tool--lang span+span::before{content:"/";margin:0 .35em;opacity:.5}
-html[data-lang="pt"] .tool--lang [data-l="pt"],html[data-lang="en"] .tool--lang [data-l="en"]{opacity:1;color:var(--accent2)}
+.tool--lang{width:40px;padding:0;justify-content:center;font-weight:800;font-size:.8rem;letter-spacing:.02em}
+.tool--lang span{display:none}
+html[data-lang="pt"] .tool--lang [data-l="pt"],html[data-lang="en"] .tool--lang [data-l="en"]{display:inline;color:var(--accent2)}
 html[data-theme="dark"] .i-moon,html[data-theme="light"] .i-sun{display:none}
 .bio__tools{position:fixed;left:16px;top:16px;z-index:10;display:flex;gap:8px}
 .l-en{display:none}
@@ -451,3 +451,21 @@ html[data-theme="light"] .btn--ghost:hover{background:rgba(139,92,246,.08)}
 .proj__chips li{padding:.3em .8em;border-radius:99px;font-size:.78rem;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line)}
 .proj__cta{margin-top:6px}
 @media (max-width:760px){.projetos{grid-template-columns:1fr}}
+
+
+/* ===== seletor de idioma (menu) e tema (botão duplo) ===== */
+.langsel{position:relative}
+.langsel__list{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:150px;padding:6px;border-radius:16px;background:var(--panel,var(--surface));border:1px solid var(--line2);box-shadow:0 18px 44px -14px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:2px}
+.langsel__list[hidden]{display:none}
+.langsel__list button{width:100%;display:flex;align-items:center;gap:10px;padding:.6em .8em;border-radius:11px;font-size:.92rem;font-weight:600;color:var(--text);text-align:left}
+.langsel__list button b{font-size:.72rem;letter-spacing:.06em;color:var(--dim);width:1.6em}
+.langsel__list button:hover{background:var(--surface2)}
+html[data-lang="pt"] .langsel__list [data-set-lang="pt"],html[data-lang="en"] .langsel__list [data-set-lang="en"]{background:var(--grad);color:#fff}
+html[data-lang="pt"] .langsel__list [data-set-lang="pt"] b,html[data-lang="en"] .langsel__list [data-set-lang="en"] b{color:#fff}
+.bio__tools .langsel__list{left:0;right:auto}
+.themesw{position:relative;display:inline-flex;height:40px;padding:3px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);isolation:isolate}
+.themesw::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--grad);box-shadow:0 6px 16px -6px rgba(139,92,246,.8);transition:transform .28s cubic-bezier(.4,.2,.2,1)}
+html[data-theme="light"] .themesw::before{transform:translateX(100%)}
+.themesw button{width:34px;display:grid;place-items:center;border-radius:999px;color:var(--dim);transition:color .2s}
+.themesw button .ico{font-size:1rem}
+html[data-theme="dark"] .themesw [data-set-theme="dark"],html[data-theme="light"] .themesw [data-set-theme="light"]{color:#fff}
