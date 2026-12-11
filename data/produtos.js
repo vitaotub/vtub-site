@@ -21,20 +21,7 @@
      en            opcional: tradução em inglês  en: { nome: "...", descricao: "...", categoria: "..." }
      loja          opcional: o site DESCOBRE a loja pelo link. Só preencha
                    se quiser forçar (use uma das chaves de "lojas" abaixo).
-     manual        true = DADOS MANUAIS: o site usa só foto, preço e descrição que
-                   você digitou aqui e NÃO usa o que foi capturado da loja.
 
-   CAPTURA AUTOMÁTICA (foto, preço e descrição a partir do link)
-     Todo dia (e a cada alteração deste arquivo) o GitHub Actions lê a página de
-     cada produto e grava data/produtos-auto.js. O site então usa:
-       - foto, preço e descrição capturados (se a captura funcionou);
-       - o que você digitou aqui, como reserva, quando a captura falhou;
-       - o nome que você digitou (sempre).
-     Se a loja bloquear a leitura (comum na Amazon, Shopee e Mercado Livre),
-     o produto mantém o último dado capturado ou o que você digitou.
-     >>> Produto que a loja bloqueia ou cujo preço vem errado: coloque  manual: true
-         e preencha preco, imagem e descricao à mão.
-     Para rodar na hora: aba Actions > "Capturar dados dos produtos" > Run workflow.
    Itens com  exemplo: true  mostram a faixa "EXEMPLO" — apague-os depois.
    ===================================================================== */
 window.VT_PRODUTOS = {
