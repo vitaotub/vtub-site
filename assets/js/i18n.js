@@ -7,6 +7,7 @@
   var EN = {
     "VitãoTub | Tecnologia, Segurança Digital e Games": "VitãoTub | Technology, Digital Security and Games",
     "Canal do YouTube VitãoTub: tecnologia, segurança digital, sistemas operacionais, testes de antivírus e games, explicados de verdade. Vídeos, lives e ofertas selecionadas.": "VitãoTub YouTube channel: technology, digital security, operating systems, antivirus tests and games, explained for real. Videos, lives and selected deals.",
+    "Tema": "Theme", "Escuro": "Dark", "Claro": "Light", "Idioma": "Language",
     /* projetos */
     "Meus Projetos | VitãoTub": "My Projects | VitãoTub", "Projetos": "Projects", "Meus Projetos": "My Projects",
     "Os projetos do VitãoTub: o site em código livre, os canais VitãoTub e Tutoriais Insolentes no YouTube e o Fedora Advantage Panel (FAP).": "VitãoTub's projects: the open-source website, the VitãoTub and Tutoriais Insolentes YouTube channels and the Fedora Advantage Panel (FAP).",

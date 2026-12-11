@@ -36,10 +36,23 @@
     setTheme: function (t) { aplicarTema(t); store.set("vt-theme", t); document.dispatchEvent(new CustomEvent("vt:theme", { detail: t })); }
   };
 
+  function fechaLang() {
+    document.querySelectorAll(".langsel__list").forEach(function (l) { l.hidden = true; });
+    document.querySelectorAll("[data-lang-menu]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-lang-toggle]")) window.VTPrefs.setLang(lang === "pt" ? "en" : "pt");
-    else if (e.target.closest("[data-theme-toggle]")) window.VTPrefs.setTheme(tema === "dark" ? "light" : "dark");
+    var m = e.target.closest("[data-lang-menu]");
+    if (m) {
+      var lista = m.parentNode.querySelector(".langsel__list"), abrir = lista.hidden;
+      fechaLang(); lista.hidden = !abrir; m.setAttribute("aria-expanded", abrir ? "true" : "false"); return;
+    }
+    var l = e.target.closest("[data-set-lang]");
+    if (l) { window.VTPrefs.setLang(l.getAttribute("data-set-lang")); fechaLang(); return; }
+    var t = e.target.closest("[data-set-theme]");
+    if (t) { window.VTPrefs.setTheme(t.getAttribute("data-set-theme")); return; }
+    fechaLang();
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechaLang(); });
   document.addEventListener("DOMContentLoaded", function () {
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", tema === "light" ? "#f6f6fb" : "#050507");
