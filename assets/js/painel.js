@@ -26,7 +26,7 @@
   function produto() {
     var d = new FormData(fp), g = function (k) { return String(d.get(k) || "").trim(); };
     return { id: slug(g("nome")), nome: g("nome"), descricao: g("descricao"), imagem: g("imagem"), categoria: g("categoria"),
-      preco: num(g("preco")), precoOriginal: num(g("precoOriginal")), cupom: g("cupom"), destaque: !!d.get("destaque"), manual: !!d.get("manual"), link: g("link") };
+      preco: num(g("preco")), precoOriginal: num(g("precoOriginal")), cupom: g("cupom"), destaque: !!d.get("destaque"), link: g("link") };
   }
   function atualizaProd() {
     var p = produto();
@@ -37,8 +37,8 @@
       "    {\n      id: " + q(p.id) + ",\n      nome: " + q(p.nome) + ",\n      descricao: " + q(p.descricao) + ",\n      imagem: " + q(p.imagem) +
       ",\n      categoria: " + q(p.categoria || "Outros") + ",\n      preco: " + (p.preco == null ? "null" : p.preco) +
       ",\n      precoOriginal: " + (p.precoOriginal == null ? "null" : p.precoOriginal) + ",\n      cupom: " + q(p.cupom) +
-      ",\n      destaque: " + p.destaque + (p.manual ? ",\n      manual: true" : "") + ",\n      link: " + q(p.link) + "\n    },";
-    $("#prev").innerHTML = K.cartao(p, P);
+      ",\n      destaque: " + p.destaque + ",\n      link: " + q(p.link) + "\n    },";
+    window.__vtPrev = p; $("#prev").innerHTML = K.cartao(p, P);
     if (!navigator.share) $$("[data-nativo]").forEach(function (b) { b.hidden = true; });
   }
   fp.addEventListener("input", atualizaProd);

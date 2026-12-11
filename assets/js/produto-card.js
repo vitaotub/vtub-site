@@ -40,25 +40,6 @@
       : T("{nome} — olha que achado no canal do Vitãotub:", { nome: txt(p, "nome") });
   }
 
-  /* Mescla os dados capturados (data/produtos-auto.js) nos produtos.
-     manual:true  -> usa SÓ o que está em data/produtos.js.
-     Senão: foto, preço e descrição capturados valem; o que você digitou é reserva.
-     O nome digitado sempre vale (o capturado só entra se o nome estiver vazio). */
-  function aplicarAuto(P) {
-    var A = (window.VT_PRODUTOS_AUTO && window.VT_PRODUTOS_AUTO.itens) || {};
-    (P.itens || []).forEach(function (p, i) {
-      if (!p.id) p.id = "produto-" + (i + 1);
-      var a = A[p.id];
-      if (p.manual || p.exemplo || !a || p._auto) return;
-      p._auto = true;
-      if (a.imagem) p.imagem = a.imagem;
-      if (a.descricao) { p.descricao = a.descricao; if (p.en) delete p.en.descricao; }
-      if (a.preco != null) p.preco = a.preco;
-      if (!p.nome && a.nome) p.nome = a.nome;
-    });
-  }
-  if (window.VT_PRODUTOS) aplicarAuto(window.VT_PRODUTOS);
-
   function cartao(p, P) {
     var l = lojaDe(p, P), desc = desconto(p);
     var img = p.imagem ? '<img src="' + esc(p.imagem) + '" alt="' + esc(txt(p, "nome")) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '<span class="p-card__ph">' + icon("bag-shopping") + "</span>";
@@ -79,10 +60,10 @@
       '<div class="p-card__preco">' + preco + "</div>" + cupom +
       '<a class="btn btn--primary btn--block" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(T("Ver na {loja}", { loja: l.nome })) + icon("arrow-up-right-from-square") + "</a>" +
       '<div class="p-card__acoes"><span>' + esc(T("Compartilhar")) + '</span><div class="acoes">' +
-      '<a class="ac ac--wa" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no WhatsApp")) + '" href="https://wa.me/?text=' + et + "%20" + eu + '">' + icon("whatsapp") + "</a>" +
-      '<a class="ac ac--tg" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Telegram")) + '" href="https://t.me/share/url?url=' + eu + "&text=" + et + '">' + icon("telegram") + "</a>" +
-      '<a class="ac ac--x" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no X")) + '" href="https://twitter.com/intent/tweet?text=' + et + "&url=" + eu + '">' + icon("x-twitter") + "</a>" +
-      '<a class="ac ac--fb" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Facebook")) + '" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">' + icon("facebook-f") + "</a>" +
+      '<button type="button" class="ac ac--wa" data-rede="wa" aria-label="' + esc(T("Compartilhar no WhatsApp")) + '">' + icon("whatsapp") + "</button>" +
+      '<button type="button" class="ac ac--tg" data-rede="tg" aria-label="' + esc(T("Compartilhar no Telegram")) + '">' + icon("telegram") + "</button>" +
+      '<button type="button" class="ac ac--x" data-rede="x" aria-label="' + esc(T("Compartilhar no X")) + '">' + icon("x-twitter") + "</button>" +
+      '<button type="button" class="ac ac--fb" data-rede="fb" aria-label="' + esc(T("Compartilhar no Facebook")) + '">' + icon("facebook-f") + "</button>" +
       '<button type="button" class="ac ac--more" data-nativo aria-label="' + esc(T("Mais opções de compartilhamento")) + '">' + icon("share-nodes") + "</button>" +
       '<button type="button" class="ac ac--copy" data-copiar aria-label="' + esc(T("Copiar link do anúncio")) + '" title="' + esc(T("Copiar link do anúncio")) + '">' + icon("link") + "</button>" +
       "</div></div></div></article>";
@@ -93,5 +74,18 @@
     var ph = document.createElement("span"); ph.className = t.closest(".mini__img") ? "mini__ph" : "p-card__ph"; ph.innerHTML = icon("bag-shopping"); t.replaceWith(ph);
   }, true);
 
-  window.VTCard = { aplicarAuto: aplicarAuto, txt: txt, cat: cat, cartao: cartao, lojaDe: lojaDe, logoLoja: logoLoja, desconto: desconto, linkCompartilhar: linkCompartilhar, textoCompartilhar: textoCompartilhar, host: host };
+  /* compartilhar nas redes: o endereço é montado no clique (não fica em <a href>) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rede]"); if (!b) return;
+    var card = b.closest(".p-card"), id = card && card.dataset.id, P = window.VT_PRODUTOS;
+    var p = P && (P.itens || []).filter(function (x, i) { return (x.id || "produto-" + (i + 1)) === id; })[0];
+    if (!p) { var h = document.querySelector("#prev .p-card"); if (h && window.__vtPrev) p = window.__vtPrev; }
+    if (!p) return;
+    var eu = encodeURIComponent(linkCompartilhar(p)), et = encodeURIComponent(textoCompartilhar(p)), r = b.dataset.rede;
+    var u = r === "wa" ? "https://wa.me/?text=" + et + "%20" + eu : r === "tg" ? "https://t.me/share/url?url=" + eu + "&text=" + et :
+      r === "x" ? "https://twitter.com/intent/tweet?text=" + et + "&url=" + eu : "https://www.facebook.com/sharer/sharer.php?u=" + eu;
+    window.open(u, "_blank", "noopener");
+  });
+
+  window.VTCard = { txt: txt, cat: cat, cartao: cartao, lojaDe: lojaDe, logoLoja: logoLoja, desconto: desconto, linkCompartilhar: linkCompartilhar, textoCompartilhar: textoCompartilhar, host: host };
 })();
