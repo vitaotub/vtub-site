@@ -83,7 +83,8 @@ html[data-lang="en"] .l-pt{display:none}
 .hero h1{font-size:clamp(2.3rem,6vw,3.5rem);font-weight:900;letter-spacing:-.045em;line-height:1.05}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero__lead{text-wrap:balance;font-size:clamp(1.02rem,1.6vw,1.25rem);color:var(--dim);margin:1rem auto 0;max-width:34em}
-.hero .destaque{margin-top:clamp(26px,4vw,40px)}
+.hero .destaque{margin-top:clamp(26px,4vw,40px);max-width:740px}
+.hero .destaque .play{width:72px;height:72px;font-size:1.6rem}
 .hero__ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,3vw,32px) 0 0}
 
 /* destaque: último vídeo (cartão grande com play central) */
