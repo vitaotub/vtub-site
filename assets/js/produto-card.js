@@ -78,13 +78,13 @@
       '<p class="p-card__desc">' + esc(txt(p, "descricao") || "") + "</p>" +
       '<div class="p-card__preco">' + preco + "</div>" + cupom +
       '<a class="btn btn--primary btn--block" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(T("Ver na {loja}", { loja: l.nome })) + icon("arrow-up-right-from-square") + "</a>" +
-      '<div class="p-card__share"><span>' + esc(T("Compartilhar")) + '</span><div class="share-btns">' +
-      '<a class="sb sb--wa" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no WhatsApp")) + '" href="https://wa.me/?text=' + et + "%20" + eu + '">' + icon("whatsapp") + "</a>" +
-      '<a class="sb sb--tg" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Telegram")) + '" href="https://t.me/share/url?url=' + eu + "&text=" + et + '">' + icon("telegram") + "</a>" +
-      '<a class="sb sb--x" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no X")) + '" href="https://twitter.com/intent/tweet?text=' + et + "&url=" + eu + '">' + icon("x-twitter") + "</a>" +
-      '<a class="sb sb--fb" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Facebook")) + '" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">' + icon("facebook-f") + "</a>" +
-      '<button type="button" class="sb sb--more" data-nativo aria-label="' + esc(T("Mais opções de compartilhamento")) + '">' + icon("share-nodes") + "</button>" +
-      '<button type="button" class="sb sb--copy" data-copiar aria-label="' + esc(T("Copiar link do anúncio")) + '" title="' + esc(T("Copiar link do anúncio")) + '">' + icon("link") + "</button>" +
+      '<div class="p-card__acoes"><span>' + esc(T("Compartilhar")) + '</span><div class="acoes">' +
+      '<a class="ac ac--wa" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no WhatsApp")) + '" href="https://wa.me/?text=' + et + "%20" + eu + '">' + icon("whatsapp") + "</a>" +
+      '<a class="ac ac--tg" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Telegram")) + '" href="https://t.me/share/url?url=' + eu + "&text=" + et + '">' + icon("telegram") + "</a>" +
+      '<a class="ac ac--x" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no X")) + '" href="https://twitter.com/intent/tweet?text=' + et + "&url=" + eu + '">' + icon("x-twitter") + "</a>" +
+      '<a class="ac ac--fb" target="_blank" rel="noopener" aria-label="' + esc(T("Compartilhar no Facebook")) + '" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">' + icon("facebook-f") + "</a>" +
+      '<button type="button" class="ac ac--more" data-nativo aria-label="' + esc(T("Mais opções de compartilhamento")) + '">' + icon("share-nodes") + "</button>" +
+      '<button type="button" class="ac ac--copy" data-copiar aria-label="' + esc(T("Copiar link do anúncio")) + '" title="' + esc(T("Copiar link do anúncio")) + '">' + icon("link") + "</button>" +
       "</div></div></div></article>";
   }
 
