@@ -54,18 +54,5 @@ O site não tem formulário de contato nem e-mail: o contato é por Telegram, In
 ## Página de projetos (`projetos.html`)
 Mostra 4 cards: Site VitãoTub (GitHub), canal VitãoTub, canal Tutoriais Insolentes e FAP (Fedora Advantage Panel). Para editar textos, links ou chips, altere os blocos `<article class="proj">` no próprio `projetos.html` (a tradução em inglês fica em `assets/js/i18n.js`, na seção "projetos").
 
-## Produtos: captura automática e dados manuais
-**Como funciona:** você só cadastra o link (e o nome). Todo dia, e a cada alteração em `data/produtos.js`, o GitHub Actions (`.github/workflows/capturar-produtos.yml`) roda `scripts/capturar-produtos.mjs`, lê a página de cada produto (dados estruturados JSON-LD e tags og/product) e grava **foto, preço e descrição** em `data/produtos-auto.js` (arquivo gerado, não edite). Para rodar na hora: aba **Actions → Capturar dados dos produtos → Run workflow**. Também funciona local: `node scripts/capturar-produtos.mjs`.
-
-**O que o site exibe**
-- Produto normal: foto, preço e descrição capturados; o que você digitou fica como reserva se a captura falhar. O **nome** é sempre o que você digitou.
-- Produto com **`manual: true`**: usa SÓ o que você digitou (nunca o capturado).
-- Itens `exemplo: true` não são capturados.
-
-**Como cadastrar dados manualmente** (loja bloqueia a captura, preço errado, foto ruim):
-1. Abra `painel.html`, preencha link, nome, descrição, preço, foto etc. e marque **"Dados manuais"**.
-2. Copie o bloco gerado (terá a linha `manual: true`) e cole em `data/produtos.js`, logo abaixo de `itens: [`.
-3. Ou, num produto que já existe, apenas acrescente `manual: true,` e preencha `preco`, `imagem`, `descricao`.
-Para voltar ao automático, apague a linha `manual: true`.
-
-**Limites honestos:** lojas como Amazon, Shopee e Mercado Livre costumam bloquear robôs ou montar a página por JavaScript; nesses casos a captura falha, o site mantém o último dado capturado (ou o que você digitou) e o erro fica registrado em `data/produtos-auto.js`. O **preço** é o dado menos confiável (pode variar por região/oferta e mudar após a captura diária) — se o preço for crítico, use `manual: true`. A foto é carregada direto do endereço da loja; se sair do ar, o cartão mostra um ícone.
+## Produtos: sempre manuais
+Os produtos são cadastrados à mão em `data/produtos.js` (use o `painel.html` para gerar o bloco e cole abaixo de `itens: [`). Foto, preço, descrição, cupom etc. são os que você digitar.

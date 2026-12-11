@@ -56,14 +56,13 @@
         <form id="f-prod" autocomplete="off">
           <label class="full">Link do produto (afiliado/patrocinado) *<input type="url" name="link" placeholder="https://..." required>
             <small id="loja-det">A loja é descoberta pelo link.</small></label>
-          <label class="full">Nome do produto * <small>sempre vale o que você digitar; o resto (foto, preço, descrição) pode ficar vazio se a captura automática funcionar</small><input type="text" name="nome" required></label>
+          <label class="full">Nome do produto *<input type="text" name="nome" required></label>
           <label class="full">Descrição<textarea name="descricao" placeholder="Para quem é, por que você indica..."></textarea></label>
           <label>Preço (R$)<input type="text" name="preco" inputmode="decimal" placeholder="199,90"></label>
           <label>Preço antes (R$) <small>opcional — mostra o desconto</small><input type="text" name="precoOriginal" inputmode="decimal" placeholder="259,90"></label>
           <label>Categoria<input type="text" name="categoria" list="cats" placeholder="Periféricos"><datalist id="cats"></datalist></label>
           <label>Cupom <small>opcional</small><input type="text" name="cupom" placeholder="VITAOTUB5"></label>
           <label class="full">Foto do produto <small>endereço da imagem (clique com o botão direito na foto da loja → "Copiar endereço da imagem") ou img/produtos/arquivo.jpg</small><input type="text" name="imagem" placeholder="https://..."></label>
-          <label class="chk full"><input type="checkbox" name="manual"> <span><b>Dados manuais</b> — não capturar foto, preço e descrição da loja; usar só o que eu digitei aqui</span></label>
           <label class="chk full"><input type="checkbox" name="destaque"> Destacar (aparece primeiro e na página inicial)</label>
         </form>
       </div>
@@ -104,7 +103,6 @@
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="data/produtos.js"></script>
-  <script src="data/produtos-auto.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/produto-card.js"></script>
   <script src="assets/js/painel.js"></script>
